@@ -21,9 +21,9 @@ if(NOT CLR_CMAKE_TARGET_APPLE AND NOT CLR_CMAKE_TARGET_ARCH_WASM AND NOT CLR_CMA
     add_definitions(-DFEATURE_READONLY_GS_COOKIE)
 endif()
 
-if(CLR_CMAKE_TARGET_ANDROID OR CLR_CMAKE_TARGET_OPENBSD)
-    # OpenBSD's ld.so cannot resolve native TLS relocations in shared objects and has no
-    # __tls_get_addr, so the runtime must use emulated TLS (like Android).
+if(CLR_CMAKE_TARGET_ANDROID OR CLR_CMAKE_TARGET_OPENHARMONY OR CLR_CMAKE_TARGET_OPENBSD)
+    # OpenHarmony and OpenBSD's ld.so cannot resolve native TLS relocations in shared objects,
+    # so the runtime must use emulated TLS (like Android).
     add_definitions(-DFEATURE_EMULATED_TLS)
 endif()
 
