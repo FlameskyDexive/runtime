@@ -41,12 +41,12 @@ Describe 'OpenHarmony runtime platform configuration' {
         foreach ($project in $projects) {
             $output = & $dotnet msbuild $project -nologo -getProperty:TargetFramework -p:TargetOS=openharmony -p:TargetArchitecture=arm64 2>&1
             $LASTEXITCODE | Should -Be 0
-            ($output | Select-Object -Last 1) | Should -Be 'net10.0-unix'
+            ($output | Select-Object -Last 1) | Should -Be 'net11.0-unix'
 
             $binPlaceOutput = & $dotnet msbuild $project -nologo -getItem:BinPlaceTargetFrameworks -p:TargetOS=openharmony -p:TargetArchitecture=arm64 2>&1
             $LASTEXITCODE | Should -Be 0
             $binPlace = ($binPlaceOutput -join [Environment]::NewLine) | ConvertFrom-Json
-            @($binPlace.Items.BinPlaceTargetFrameworks.Identity | Select-Object -Unique) | Should -Be @('net10.0-unix')
+            @($binPlace.Items.BinPlaceTargetFrameworks.Identity | Select-Object -Unique) | Should -Be @('net11.0-unix')
         }
     }
 

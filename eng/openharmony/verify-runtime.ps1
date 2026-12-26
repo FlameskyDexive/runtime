@@ -78,7 +78,7 @@ $coreClrOutput = $layout.CoreClrOutput
 $aotSdk = Join-Path $coreClrOutput 'aotsdk'
 $runtimePack = $layout.RuntimePack
 $runtimePackRoot = $layout.RuntimePackRoot
-$managedOutput = Join-Path $runtimePack 'lib\net10.0'
+$managedOutput = Join-Path $runtimePack 'lib\net11.0'
 $nativeOutput = Join-Path $runtimePack 'native'
 $cmakeCachePath = $layout.CMakeCachePath
 
@@ -120,6 +120,8 @@ $requiredAotSdkFiles = @(
     'libeventpipe-disabled.a',
     'libeventpipe-enabled.a',
     'libRuntime.ServerGC.a',
+    'libRuntime.VxsortDisabled.a',
+    'libRuntime.VxsortEnabled.a',
     'libRuntime.WorkstationGC.a',
     'libstandalonegc-disabled.a',
     'libstandalonegc-enabled.a',

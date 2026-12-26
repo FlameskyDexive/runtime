@@ -233,7 +233,7 @@ if ($DryRun) {
     exit 0
 }
 
-Write-Host "Building .NET 10 NativeAOT for HarmonyOS API $ApiLevel ($($sdk.OhosArch), $($sdk.TargetTriple))."
+Write-Host "Building .NET 11 NativeAOT for HarmonyOS API $ApiLevel ($($sdk.OhosArch), $($sdk.TargetTriple))."
 Invoke-OpenHarmonyBuild -Invocation $invocation
 
 $provenanceJson = $expectedProvenance | ConvertTo-Json -Depth 4

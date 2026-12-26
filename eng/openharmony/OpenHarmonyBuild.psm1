@@ -35,7 +35,7 @@ function Get-OpenHarmonyArtifactLayout {
     $coreClrOutput = Join-Path $binRoot "coreclr\openharmony.$Architecture.$Configuration"
     $runtimePackRoot = Join-Path $binRoot "microsoft.netcore.app.runtime.linux-musl-$ridArchitecture\$Configuration"
     $runtimePack = Join-Path $runtimePackRoot "runtimes\linux-musl-$ridArchitecture"
-    $nativeIntermediates = Join-Path $objRoot "native\net10.0-openharmony-$Configuration-$Architecture"
+    $nativeIntermediates = Join-Path $objRoot "native\net11.0-openharmony-$Configuration-$Architecture"
     $coreClrIntermediates = Join-Path $objRoot "coreclr\openharmony.$Architecture.$Configuration"
 
     [PSCustomObject][ordered]@{
